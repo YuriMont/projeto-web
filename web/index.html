@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Gerencie seus compromissos e tarefas da agenda.">
+  <title>Agenda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#inicio" aria-label="Agenda, página inicial">
+        <span class="brand-mark">A</span>
+        <span>agenda<span class="brand-dot">.</span></span>
+      </a>
+      <p class="eyebrow">Sua agenda</p>
+      <nav class="nav" aria-label="Navegação principal">
+        <a class="nav-link active" href="#inicio" data-section-link="inicio"><span>⌂</span> Visão geral</a>
+        <a class="nav-link" href="#compromissos" data-section-link="compromissos"><span>◷</span> Compromissos</a>
+        <a class="nav-link" href="#tarefas" data-section-link="tarefas"><span>✓</span> Tarefas</a>
+      </nav>
+      <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        <div><strong>API conectada</strong><small id="connection-label">verificando...</small></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="inicio">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow"><span id="today-label"></span></p>
+          <h1>Bom dia, vamos organizar?</h1>
+          <p class="topbar-subtitle">Veja o que está por vir e avance no que importa.</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="button button-primary" id="quick-add" type="button"><span>+</span> Novo item</button>
+        </div>
+      </header>
+
+      <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+
+      <section class="summary-grid" aria-label="Resumo da agenda">
+        <article class="summary-card summary-card-accent"><div class="summary-icon">◷</div><div><p>Compromissos hoje</p><strong id="today-count">—</strong><small>agendados</small></div></article>
+        <article class="summary-card"><div class="summary-icon">✓</div><div><p>Tarefas abertas</p><strong id="open-tasks-count">—</strong><small>para concluir</small></div></article>
+        <article class="summary-card"><div class="summary-icon orange">!</div><div><p>Próximo prazo</p><strong id="next-deadline">—</strong><small id="next-deadline-title">sem tarefas pendentes</small></div></article>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel" id="compromissos">
+          <div class="panel-heading"><div><p class="eyebrow">Agenda</p><h2>Próximos compromissos</h2></div><button class="text-button" type="button" data-open-form="compromisso">Ver todos</button></div>
+          <div id="appointments-list" class="item-list" aria-live="polite"></div>
+        </section>
+        <section class="panel" id="tarefas">
+          <div class="panel-heading"><div><p class="eyebrow">Foco</p><h2>Minhas tarefas</h2></div><button class="text-button" type="button" data-open-form="tarefa">Nova tarefa</button></div>
+          <div class="task-filter" role="group" aria-label="Filtrar tarefas"><button class="filter-button active" type="button" data-task-filter="TODAS">Todas</button><button class="filter-button" type="button" data-task-filter="PENDENTE">Pendentes</button><button class="filter-button" type="button" data-task-filter="CONCLUIDA">Concluídas</button></div>
+          <div id="tasks-list" class="item-list" aria-live="polite"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="item-dialog" class="modal">
+    <form method="dialog" id="item-form" class="modal-card">
+      <button class="modal-close" value="cancel" aria-label="Fechar">×</button>
+      <p class="eyebrow" id="form-eyebrow">Novo item</p><h2 id="form-title">Adicionar compromisso</h2>
+      <input type="hidden" id="item-type"><input type="hidden" id="item-id">
+      <div class="form-fields" id="appointment-fields">
+        <label>Título<input id="appointment-title" required maxlength="120" placeholder="Ex.: Reunião de planejamento"></label>
+        <label>Descrição<textarea id="appointment-description" rows="3" placeholder="Detalhes importantes"></textarea></label>
+        <div class="form-row"><label>Início<input id="appointment-start" type="datetime-local" required></label><label>Fim<input id="appointment-end" type="datetime-local"></label></div>
+        <label>Local ou link<input id="appointment-location" placeholder="Ex.: Sala 2 ou Meet"></label>
+      </div>
+      <div class="form-fields hidden" id="task-fields">
+        <label>Título<input id="task-title" required maxlength="120" placeholder="Ex.: Revisar documentação"></label>
+        <label>Descrição<textarea id="task-description" rows="3" placeholder="O que precisa ser feito?"></textarea></label>
+        <div class="form-row"><label>Prazo<input id="task-deadline" type="date"></label><label>Status<select id="task-status"><option value="PENDENTE">Pendente</option><option value="EM_ANDAMENTO">Em andamento</option><option value="CONCLUIDA">Concluída</option></select></label></div>
+      </div>
+      <div class="modal-actions"><button class="button button-ghost" value="cancel">Cancelar</button><button class="button button-primary" id="save-button" value="default">Salvar item</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
